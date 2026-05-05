@@ -1,0 +1,26 @@
+<input id="msg" placeholder="Mesaj yaz">
+<button onclick="gonder()">Gönder</button>
+
+<p id="cevap"></p>
+
+<script>
+async function gonder() {
+  const message = document.getElementById("msg").value;
+
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: message,
+      username: "Nafta"
+    })
+  });
+
+  const data = await res.json();
+
+  document.getElementById("cevap").innerText =
+    data.response || JSON.stringify(data);
+}
+</script>
